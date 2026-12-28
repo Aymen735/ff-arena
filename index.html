@@ -12,6 +12,24 @@
 <body>
 <div id="app"><div class="splash">FF <b>ARENA</b></div></div>
 <div id="toast"></div>
+<div id="get" hidden style="max-width:520px;margin:-80px auto 0;padding:0 14px 30px;text-align:center">
+  <button class="main" id="pwa">📲 تثبيت التطبيق (موصى به)</button>
+  <p style="margin-top:12px"><a href="FF-Arena.apk" download style="color:var(--b)">أو تحميل ملف APK لأندرويد</a></p>
+</div>
+<script>
+(function(){
+  if (window.AndroidApp || matchMedia('(display-mode: standalone)').matches) return;
+  var box = document.getElementById('get'), app = document.getElementById('app'), ask = null;
+  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ask = e; });
+  addEventListener('appinstalled', function(){ box.hidden = true; });
+  document.getElementById('pwa').onclick = function(){
+    if (ask) { ask.prompt(); ask = null; }
+    else alert('من قائمة المتصفح ⋮ اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');
+  };
+  // الأزرار تظهر في شاشة الدخول فقط
+  new MutationObserver(function(){ box.hidden = !document.getElementById('f'); }).observe(app, {childList:true});
+})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
